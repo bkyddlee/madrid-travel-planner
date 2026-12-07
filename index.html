@@ -1,0 +1,11 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Out of Madrid</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:4vw;background:#f9f6ee;color:#153e38;font:16px/1.5 system-ui}header,article,section{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:2px solid;padding-bottom:14px;letter-spacing:2px;font-weight:800;font-size:13px}h1{font:normal clamp(46px,8vw,94px)/1 Georgia;margin:42px 0 20px}em{color:#af4426}section{background:#153e38;color:white;padding:22px;border-radius:16px;margin:28px 0}label{display:grid;flex:1;font-size:14px;gap:6px}input,button,summary{font:inherit;border:0;border-radius:8px;padding:10px;background:#fffdf7;color:#153e38}input{width:100%;min-width:85px}button,summary{cursor:pointer;font-weight:600}article{border-top:1px solid #b5c2b9;padding:20px 0}strong{font:28px Georgia;flex:1;min-width:145px}b{font-size:21px}small{display:block;font:14px system-ui;color:#52635d}details{width:100%}summary{display:inline-block;background:#e6ebe2}a{color:#974023}button{background:#ffd491}p{max-width:68ch}h2{font:32px Georgia}footer{padding:28px 0}
+</style>
+<header>OUT OF MADRID <span>ES &nbsp; / &nbsp; 10 ESCAPES</span></header>
+<h1>Where to <em>next?</em></h1>
+<p>Compare a getaway from Madrid. Prices are fictional examples in euros. Replace them with your quotes under each city.</p>
+<form id="controls"><section><label>Travelers<input type=number min=1 max=50 value=2 required></label><label>Nights<input type=number min=0 max=30 value=2 required></label><label>Budget per person (€)<input type=number min=0 step=.01 value=250 required></label><button>Compare trips</button></section></form>
+<div id="status" aria-live=polite></div><main></main>
+<footer>Each traveler pays a round trip, a share of one room each night and daily spending for nights + 1 days. Check room capacity before booking.</footer>
+<script type=module src="./app.mjs"></script></html>
