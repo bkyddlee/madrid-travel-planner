@@ -1,0 +1,25 @@
+name: Refresh operator pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '27 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest && node --test
+      - run: python3 scrape.py
+      - run: mkdir site && cp index.html costs.mjs app.mjs routes.json site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
