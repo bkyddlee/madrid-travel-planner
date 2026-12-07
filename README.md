@@ -1,0 +1,23 @@
+# Madrid trip planner
+
+## What it does
+
+Finds time between classes for a trip. You provide your current city, weekly class schedule, and group size. The program saves your travel preferences from the first run and calculates free windows for the next 28 days. The agent researches transport, stays, and activities and proposes a timed itinerary. You decide whether to take the trip, and the program saves your decision.
+
+The program considers every gap between classes over the next 28 days, including midweek trips, and reserves 60 minutes before each class. Windows start at or after the current local time. Window labels use the departure city's local calendar time. The agent checks actual transport durations and destination time zones when researching a trip. It uses Madrid time for Madrid and the laptop's time zone for other cities, so set the laptop to your departure city's time zone before using another city.
+
+## How to run
+
+From the assignments repository, run `cd ps5` and `node planner.mjs start`. Enter classes like `Mon 09:00-10:30; Fri 14:00-16:00`, or enter `none` if you have none. Use Node.js 20 or later.
+
+The program automatically starts Codex with live web search after collecting the trip details, follows `skills/plan-weekend/SKILL.md`, prints the researched plan, and saves `proposal.md` beside that run's input. Research can take several minutes. It sends the departure city, group size, saved preferences and available travel windows to your signed-in Codex service. The detailed class timetable stays local. This uses your Codex account's usage allowance.
+
+Install Codex and sign in with `codex login` before the first online run. On this Mac, the program can use the CLI bundled with the ChatGPT app. On other machines, put `codex` on PATH or set `CODEX_BIN` to its executable path.
+
+If research fails, the input is saved and the error prints a retry command. Run `node planner.mjs research RUN_DIR` to retry that run. An existing proposal is preserved if research fails or returns no web-backed sources. A successful retry replaces the proposal. Review the generated plan, then run `node planner.mjs save RUN_DIR PROPOSAL.md "your decision"`, substituting the run folder and proposal path.
+
+Run `node --test planner.test.mjs research.test.mjs` to check scheduling, research validation, saved-output behavior and concurrent requests.
+
+## Where its data lives
+
+The program reads and writes the one-time preferences in `.local/profile.json`. Each run has a private `.local/runs/<id>/input.json` with the settings and calculated windows. Its `proposal.md` is the generated trip plan and `research.json` records when research finished and how many web searches completed. Its `output.json` records the agent's proposal and your decision. Git ignores these files. Put copies with identifying details removed in `examples/<id>/` before committing evidence.

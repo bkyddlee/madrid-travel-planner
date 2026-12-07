@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="definitions" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="collaboration">
+    <bpmn:participant id="pool" name="Madrid trip planner" processRef="process" />
+  </bpmn:collaboration>
+  <bpmn:process id="process" isExecutable="false">
+    <bpmn:laneSet id="lanes">
+      <bpmn:lane id="lane_human" name="HUMAN operator">
+        <bpmn:flowNodeRef>submitted</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>enter_inputs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>review_plan</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_agent" name="AI AGENT">
+        <bpmn:flowNodeRef>plan_trip</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_program" name="PROGRAM">
+        <bpmn:flowNodeRef>find_windows</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>save_run</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>run_saved</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="submitted" name="Trip planning requested">
+      <bpmn:outgoing>flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="enter_inputs" name="Enter trip inputs and initial preferences">
+      <bpmn:incoming>flow_1</bpmn:incoming>
+      <bpmn:outgoing>flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:scriptTask id="find_windows" name="Save preferences and find all free windows">
+      <bpmn:incoming>flow_2</bpmn:incoming>
+      <bpmn:outgoing>flow_3</bpmn:outgoing>
+      <bpmn:property id="find_windows_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="find_windows_reads_profile">
+        <bpmn:sourceRef>profile</bpmn:sourceRef>
+        <bpmn:targetRef>find_windows_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="find_windows_writes_profile">
+        <bpmn:targetRef>profile</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="find_windows_writes_run">
+        <bpmn:targetRef>run</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:scriptTask>
+    <bpmn:serviceTask id="plan_trip" name="Search online and propose trips&#10;plan-weekend.md">
+      <bpmn:documentation>ps5/skills/plan-weekend/SKILL.md</bpmn:documentation>
+      <bpmn:incoming>flow_3</bpmn:incoming>
+      <bpmn:outgoing>flow_4</bpmn:outgoing>
+      <bpmn:property id="plan_trip_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="plan_trip_reads_profile">
+        <bpmn:sourceRef>profile</bpmn:sourceRef>
+        <bpmn:targetRef>plan_trip_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="plan_trip_reads_run">
+        <bpmn:sourceRef>run</bpmn:sourceRef>
+        <bpmn:targetRef>plan_trip_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="plan_trip_writes_run">
+        <bpmn:targetRef>run</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="review_plan" name="Review options and choose or decline">
+      <bpmn:incoming>flow_4</bpmn:incoming>
+      <bpmn:outgoing>flow_5</bpmn:outgoing>
+      <bpmn:property id="review_plan_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="review_plan_reads_run">
+        <bpmn:sourceRef>run</bpmn:sourceRef>
+        <bpmn:targetRef>review_plan_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:userTask>
+    <bpmn:scriptTask id="save_run" name="Save itinerary and decision">
+      <bpmn:incoming>flow_5</bpmn:incoming>
+      <bpmn:outgoing>flow_6</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="save_run_writes_run">
+        <bpmn:targetRef>run</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:scriptTask>
+    <bpmn:endEvent id="run_saved" name="Trip decision saved">
+      <bpmn:incoming>flow_6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="flow_1" sourceRef="submitted" targetRef="enter_inputs" />
+    <bpmn:sequenceFlow id="flow_2" sourceRef="enter_inputs" targetRef="find_windows" />
+    <bpmn:sequenceFlow id="flow_3" sourceRef="find_windows" targetRef="plan_trip" />
+    <bpmn:sequenceFlow id="flow_4" sourceRef="plan_trip" targetRef="review_plan" />
+    <bpmn:sequenceFlow id="flow_5" sourceRef="review_plan" targetRef="save_run" />
+    <bpmn:sequenceFlow id="flow_6" sourceRef="save_run" targetRef="run_saved" />
+    <bpmn:dataStoreReference id="profile" name="Saved preferences (local file)" />
+    <bpmn:dataStoreReference id="run" name="Trip runs (local folder)" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="diagram">
+    <bpmndi:BPMNPlane id="plane" bpmnElement="collaboration">
+      <bpmndi:BPMNShape id="pool_di" bpmnElement="pool" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1122" height="490" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="submitted_di" bpmnElement="submitted">
+        <dc:Bounds x="240" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="enter_inputs_di" bpmnElement="enter_inputs">
+        <dc:Bounds x="326" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="find_windows_di" bpmnElement="find_windows">
+        <dc:Bounds x="506" y="390" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_trip_di" bpmnElement="plan_trip">
+        <dc:Bounds x="686" y="250" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="review_plan_di" bpmnElement="review_plan">
+        <dc:Bounds x="866" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="save_run_di" bpmnElement="save_run">
+        <dc:Bounds x="1046" y="390" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="run_saved_di" bpmnElement="run_saved">
+        <dc:Bounds x="1196" y="412" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="profile_di" bpmnElement="profile">
+        <dc:Bounds x="531" y="495" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="run_di" bpmnElement="run">
+        <dc:Bounds x="601" y="495" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_human_di" bpmnElement="lane_human" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="1092" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_agent_di" bpmnElement="lane_agent" isHorizontal="true">
+        <dc:Bounds x="190" y="220" width="1092" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_program_di" bpmnElement="lane_program" isHorizontal="true">
+        <dc:Bounds x="190" y="360" width="1092" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_1_di" bpmnElement="flow_1">
+        <di:waypoint x="276" y="150" />
+        <di:waypoint x="326" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_2_di" bpmnElement="flow_2">
+        <di:waypoint x="426" y="150" />
+        <di:waypoint x="466" y="150" />
+        <di:waypoint x="466" y="430" />
+        <di:waypoint x="506" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_3_di" bpmnElement="flow_3">
+        <di:waypoint x="606" y="430" />
+        <di:waypoint x="646" y="430" />
+        <di:waypoint x="646" y="290" />
+        <di:waypoint x="686" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_4_di" bpmnElement="flow_4">
+        <di:waypoint x="786" y="290" />
+        <di:waypoint x="826" y="290" />
+        <di:waypoint x="826" y="150" />
+        <di:waypoint x="866" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_5_di" bpmnElement="flow_5">
+        <di:waypoint x="966" y="150" />
+        <di:waypoint x="1006" y="150" />
+        <di:waypoint x="1006" y="430" />
+        <di:waypoint x="1046" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_6_di" bpmnElement="flow_6">
+        <di:waypoint x="1146" y="430" />
+        <di:waypoint x="1196" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="find_windows_writes_profile_di" bpmnElement="find_windows_writes_profile">
+        <di:waypoint x="556" y="470" />
+        <di:waypoint x="556" y="495" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="find_windows_writes_run_di" bpmnElement="find_windows_writes_run">
+        <di:waypoint x="556" y="470" />
+        <di:waypoint x="626" y="495" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="find_windows_reads_profile_di" bpmnElement="find_windows_reads_profile">
+        <di:waypoint x="556" y="495" />
+        <di:waypoint x="556" y="470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="plan_trip_writes_run_di" bpmnElement="plan_trip_writes_run">
+        <di:waypoint x="736" y="330" />
+        <di:waypoint x="626" y="495" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="plan_trip_reads_profile_di" bpmnElement="plan_trip_reads_profile">
+        <di:waypoint x="556" y="495" />
+        <di:waypoint x="736" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="plan_trip_reads_run_di" bpmnElement="plan_trip_reads_run">
+        <di:waypoint x="626" y="495" />
+        <di:waypoint x="736" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="review_plan_reads_run_di" bpmnElement="review_plan_reads_run">
+        <di:waypoint x="626" y="495" />
+        <di:waypoint x="916" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="save_run_writes_run_di" bpmnElement="save_run_writes_run">
+        <di:waypoint x="1046" y="430" />
+        <di:waypoint x="651" y="520" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,29 @@
+{
+  "origin": "Madrid",
+  "groupSize": 3,
+  "schedule": "Mon 09:00-11:00; Mon 13:00-15:00; Tue 11:00-13:00",
+  "scheduleContext": "Illustrative weekly schedule supplied by the user",
+  "preferences": {
+    "interests": "Coastal walks, regional food, music, surfing and mountain sports",
+    "visited": "Rome, Vienna",
+    "wishlist": "No specific destination requested"
+  },
+  "candidate": "Bilbao",
+  "proposedDates": [
+    "2026-11-25",
+    "2026-11-27"
+  ],
+  "availableWindow": {
+    "start": "2026-11-24T13:00",
+    "end": "2026-11-30T08:00",
+    "timeZone": "Europe/Madrid"
+  },
+  "realSourceInput": {
+    "retrieved": "2026-11-18",
+    "summary": "ALSA lists a Madrid\u2013Bilbao route. Spain tourism describes the old town and Plaza Nueva as areas for pintxos.",
+    "routeSource": "https://www.alsa.es/es/ruta/madrid-bilbao",
+    "activitySource": "https://www.spain.info/es/destino/bilbao/"
+  },
+  "inputMethod": "Agent acquired a distinct real destination/route case using public sources, with the same user-supplied traveler profile.",
+  "input_context": "Illustrative schedule and fictional traveler preferences. Original research retained."
+}

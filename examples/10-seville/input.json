@@ -1,0 +1,29 @@
+{
+  "origin": "Madrid",
+  "groupSize": 3,
+  "schedule": "Mon 09:00-11:00; Mon 13:00-15:00; Tue 11:00-13:00",
+  "scheduleContext": "Illustrative weekly schedule supplied by the user",
+  "preferences": {
+    "interests": "Coastal walks, regional food, music, surfing and mountain sports",
+    "visited": "Rome, Vienna",
+    "wishlist": "No specific destination requested"
+  },
+  "candidate": "Seville",
+  "proposedDates": [
+    "2026-11-25",
+    "2026-11-27"
+  ],
+  "availableWindow": {
+    "start": "2026-11-24T13:00",
+    "end": "2026-11-30T08:00",
+    "timeZone": "Europe/Madrid"
+  },
+  "realSourceInput": {
+    "retrieved": "2026-11-18",
+    "summary": "Renfe publishes a Madrid\u2013Seville route. Spain tourism describes a two-day city itinerary. General route pages do not establish actual operation for the proposed dates.",
+    "routeSource": "https://www.renfe.com/es/es/experiencias/rutas/madrid-sevilla",
+    "activitySource": "https://www.spain.info/en/route/seville-two-days/"
+  },
+  "inputMethod": "Agent acquired a distinct real destination/route case using public sources, with the same user-supplied traveler profile.",
+  "input_context": "Illustrative schedule and fictional traveler preferences. Original research retained."
+}
