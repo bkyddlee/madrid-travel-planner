@@ -21,3 +21,12 @@ Run `node --test planner.test.mjs research.test.mjs` to check scheduling, resear
 ## Where its data lives
 
 The program reads and writes the one-time preferences in `.local/profile.json`. Each run has a private `.local/runs/<id>/input.json` with the settings and calculated windows. Its `proposal.md` is the generated trip plan and `research.json` records when research finished and how many web searches completed. Its `output.json` records the agent's proposal and your decision. Git ignores these files. Put copies with identifying details removed in `examples/<id>/` before committing evidence.
+
+## Website
+Run `python3 scrape.py` and then `python3 -m http.server 8000`. Open http://localhost:8000. Run tests with `python3 -m unittest` and `node --test`.
+
+### Weekend cost comparison
+Set travelers, nights and personal budget, then choose Compare trips. Open Price breakdown to replace fictional costs with quotes. Edits last until reload.
+
+### Source-backed trip dashboard
+Each city links to its operator and archived PS5 itinerary. The daily Pages build checks route pages for advertised euro minimums. Two general information links are link-only. Blocked, missing and script-rendered fares can be unavailable. A page minimum may concern a different departure or promotion. Verify dates and availability with the operator. No live hotel quotes are collected.

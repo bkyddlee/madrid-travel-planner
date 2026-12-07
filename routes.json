@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://www.ouigo.com/en/madrid-valencia-train-es",
+    "notes": "examples/01-madrid-valencia/output.md",
+    "price": null,
+    "checked": null
+  },
+  {
+    "url": "https://www.alsa.com/en/coach/madrid-san-sebastian",
+    "notes": "examples/02-san-sebastian/output.md",
+    "price": null,
+    "checked": null
+  },
+  {
+    "url": "https://www.alsa.es/es/ruta/madrid-bilbao",
+    "notes": "examples/03-bilbao/output.md",
+    "price": null,
+    "checked": null
+  },
+  {
+    "url": "https://www.alsa.es/ruta/madrid-santander",
+    "notes": "examples/04-santander/output.md",
+    "price": null,
+    "checked": null
+  },
+  {
+    "url": "https://www.renfe.com/es/en/inspirate/rutas/madrid-alicante",
+    "notes": "examples/05-alicante/output.md",
+    "price": null,
+    "checked": null
+  },
+  {
+    "url": "https://www.renfe.com/es/es/inspirate/rutas/madrid-cuenca",
+    "notes": "examples/06-cuenca/output.md",
+    "price": null,
+    "checked": null
+  },
+  {
+    "url": "https://www.renfe.com/es/es/inspirate/rutas",
+    "notes": "examples/07-segovia/output.md",
+    "price": null,
+    "checked": null
+  },
+  {
+    "url": "https://www.renfe.com/es/es/inspirate/destinos/zaragoza/planes-gratis-en-zaragoza",
+    "notes": "examples/08-zaragoza/output.md",
+    "price": null,
+    "checked": null
+  },
+  {
+    "url": "https://www.renfe.com/es/en/inspirate/rutas/madrid-malaga",
+    "notes": "examples/09-malaga/output.md",
+    "price": null,
+    "checked": null
+  },
+  {
+    "url": "https://www.renfe.com/es/es/experiencias/rutas/madrid-sevilla",
+    "notes": "examples/10-seville/output.md",
+    "price": null,
+    "checked": null
+  }
+]
