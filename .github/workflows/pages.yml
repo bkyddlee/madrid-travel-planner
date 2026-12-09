@@ -6,6 +6,7 @@ on:
     - cron: '27 6 * * *'
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -22,4 +23,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - name: Wait for the Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..18}; do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq '[.artifacts[] | select(.expired == false)] | length') || count=0
+            if [[ "$count" -ge 1 ]]; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::GitHub did not list the uploaded Pages artifact within 90 seconds."
+          exit 1
       - uses: actions/deploy-pages@v4
