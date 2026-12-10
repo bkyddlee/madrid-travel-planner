@@ -1,6 +1,15 @@
 # Madrid trip planner
 
-## What it does
+[Open the live planner](https://bkyddlee.github.io/madrid-travel-planner/)
+
+### Try both final project rounds
+
+1. **Weekend cost comparison.** Set two travelers and two nights, then change to one traveler. Compare the room share and per-person total for the same city.
+2. **Source-backed trip dashboard.** Choose Spain and open Check operator on a city card. Spanish destinations include archived PS5 itineraries. International cards link to flight and hotel searches.
+
+Open **Plan around my classes**, enter when your last class ends and your return deadline in Madrid time, then choose **Use travel window**. The planner calculates the nights and prepares dated booking searches. Confirm travel times with the operator.
+
+## Original PS5 workflow
 
 Finds time between classes for a trip. You provide your current city, weekly class schedule, and group size. The program saves your travel preferences from the first run and calculates free windows for the next 28 days. The agent researches transport, stays, and activities and proposes a timed itinerary. You decide whether to take the trip, and the program saves your decision.
 
@@ -29,4 +38,4 @@ Run `python3 scrape.py` and then `python3 -m http.server 8000`. Open http://loca
 Set travelers, nights and personal budget, then choose Compare trips. Open Price breakdown to replace fictional costs with quotes. Edits last until reload.
 
 ### Source-backed trip dashboard
-Each city links to its operator and archived PS5 itinerary. The daily Pages build checks route pages for advertised euro minimums. Two general information links are link-only. Blocked, missing and script-rendered fares can be unavailable. A page minimum may concern a different departure or promotion. Verify dates and availability with the operator. No live hotel quotes are collected.
+Spanish cities link to their operators and archived PS5 itineraries. The daily Pages build checks route pages for advertised euro minimums. Two general information links are link-only. Blocked, missing and script-rendered fares can be unavailable. A page minimum may concern a different departure or promotion. Verify dates and availability with the operator. No live hotel quotes are collected.
