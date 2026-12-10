@@ -68,7 +68,46 @@ function route(i){
  <g fill="white" font-size="14"><text x="6" y="98">Madrid</text><text x="313" text-anchor="end" y="98">${city}</text></g>
  <g fill="#fff6dc" ${reduced?'transform="translate(155 19)"':''}><path d="M15 0L10 -3H3L-5 -14H-9L-5 -3H-12L-16 -7H-18L-16 0L-18 7H-16L-12 3H-5L-9 14H-5L3 3H10Z"/>${reduced?'':'<animateMotion dur="1.6s" path="M28 72 Q155 -34 290 72" rotate="auto" fill="freeze"/>'}</g></svg>`
 }
+controls.insertAdjacentHTML('afterend', `<details id="class-plan"><summary>Plan around my classes</summary>
+<p>Select your last class end and your return deadline in Madrid time. Leave an hour before your next class for the return journey.</p>
+<form id="class-window"><section><label>Last class ends<input name="leave" type="datetime-local" required></label>
+<label>Back in Madrid by<input name="back" type="datetime-local" required></label><button>Use travel window</button>
+<button id="clear-window" type="button">Clear dates</button></section></form><p id="window-summary" aria-live="polite"></p></details>`)
+let windowDates
+const scheduleForm = $('#class-window')
+scheduleForm.addEventListener('submit', event => {
+ event.preventDefault()
+ event.stopPropagation()
+ const leave = scheduleForm.elements.leave.value
+ const back = scheduleForm.elements.back.value
+ const days = (Date.parse(back.slice(0,10)+'T00:00Z')-Date.parse(leave.slice(0,10)+'T00:00Z'))/86400000
+ if(back<=leave || days>30){$('#window-summary').textContent='Choose a return after departure and within 30 nights.';return}
+ windowDates={leave,back}
+ const nights=controls.querySelectorAll('input')[1]
+ nights.value=days
+ nights.readOnly=true
+ $('#window-summary').textContent='Travel after '+leave.replace('T',' ')+' and return by '+back.replace('T',' ')+' (Madrid time). Compare departure and arrival times when booking.'
+ chosen=undefined
+ render()
+})
+$('#clear-window').addEventListener('click',()=>{
+ windowDates=undefined
+ scheduleForm.reset()
+ controls.querySelectorAll('input')[1].readOnly=false
+ $('#window-summary').textContent=''
+ render()
+})
+function datedLinks(i){
+ const start=windowDates.leave.slice(0,10),end=windowDates.back.slice(0,10)
+ const travelers=controls.querySelector('input').value
+ const flight=new URL('https://www.google.com/travel/flights')
+ flight.searchParams.set('q','Round trip from Madrid to '+cities[i]+' departing '+start+' returning '+end+' for '+travelers+' travelers')
+ const stay=new URL('https://www.booking.com/searchresults.html')
+ for(const [key,value] of Object.entries({ss:cities[i]+', '+countries[i],checkin:start,checkout:end,group_adults:travelers,no_rooms:1}))stay.searchParams.set(key,value)
+ return '<a target="_blank" rel="noopener" href="'+flight+'">Flights for these dates ↗</a>'+(start===end?'':' · <a target="_blank" rel="noopener" href="'+stay+'">Stays for these dates ↗</a>')
+}
 function links(i){
+ if(windowDates)return (i<10?source(i)+' ':'')+datedLinks(i)
  const q=encodeURIComponent('Flights from Madrid to '+cities[i]+' '+countries[i])
  return i<10?source(i):`<a href="https://www.google.com/travel/flights?q=${q}" target="_blank" rel="noopener">Search flights ↗</a> · <a href="https://www.google.com/travel/hotels/${encodeURIComponent(cities[i])}" target="_blank" rel="noopener">Find stays ↗</a>`
 }
